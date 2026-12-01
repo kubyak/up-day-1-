@@ -1,26 +1,24 @@
 <?php
-$rub = 15000;
-$usdRate = 92.5;
-$eurRate = 99.8;
-$commission = 0.02;
+$login = "petrov";
 
-$usdRaw = $rub / $usdRate;
-$eurRaw = $rub / $eurRate;
+$part1 = mb_strtoupper(mb_substr($login, 0, 3));
+$part2 = rand(100, 999);
+$symbols = ["!", "#", "$", "%"];
+$part3 = $symbols[rand(0, count($symbols) - 1)];
 
-$usd = $usdRaw - $usdRaw * $commission;
-$eur = $eurRaw - $eurRaw * $commission;
+$password = $part1 . $part2 . $part3;
 
-echo "$rub руб. = " . round($usd, 2) . " долларов (с учётом комиссии 2%)<br>";
-echo "$rub руб. = " . round($eur, 2) . " евро (с учётом комиссии 2%)<br>";
+echo "Пароль: $password<br>";
+echo "Длина: " . mb_strlen($password) . " символов<br>";
 
-if ($usd < 100) {
-    echo "<b>Сумма слишком мала для обмена.</b>";
-} else {
-    echo "Обмен долларов доступен.<br>";
+if (mb_strlen($password) < 8) {
+    $need = 8 - mb_strlen($password);
+    $password .= str_repeat("!", $need);
 }
 
-$smallRub = 8000;
-$smallUsd = ($smallRub / $usdRate) * (1 - $commission);
-echo "Тест: $smallRub руб. = " . round($smallUsd, 2) . " долл. → ";
-echo ($smallUsd < 100) ? "Сумма слишком мала для обмена.<br>" : "OK<br>";
+echo "Итоговый пароль: $password<br>";
+echo "Длина итогового: " . mb_strlen($password) . "<br>";
+
+$masked = mb_substr($password, 0, 2) . str_repeat("*", mb_strlen($password) - 2);
+echo "Замаскировано: $masked<br>";
 ?>
