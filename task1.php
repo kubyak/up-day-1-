@@ -1,24 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Таблица умножения</title>
+</head>
+<body>
+
+<h2>Генератор таблицы умножения</h2>
+
+<form method="get">
+  <label>Выберите число:
+    <select name="n">
+      <?php for ($i = 2; $i <= 9; $i++): ?>
+        <option value="<?= $i ?>"><?= $i ?></option>
+      <?php endfor; ?>
+    </select>
+  </label>
+  <button type="submit">Показать</button>
+</form>
+
 <?php
-$login = "petrov";
-
-$part1 = mb_strtoupper(mb_substr($login, 0, 3));
-$part2 = rand(100, 999);
-$symbols = ["!", "#", "$", "%"];
-$part3 = $symbols[rand(0, count($symbols) - 1)];
-
-$password = $part1 . $part2 . $part3;
-
-echo "Пароль: $password<br>";
-echo "Длина: " . mb_strlen($password) . " символов<br>";
-
-if (mb_strlen($password) < 8) {
-    $need = 8 - mb_strlen($password);
-    $password .= str_repeat("!", $need);
+if (isset($_GET['n'])) {
+    $n = (int)$_GET['n'];
+    echo "<h3>Таблица умножения на $n</h3>";
+    echo '<table border="1" cellpadding="8">';
+    for ($i = 1; $i <= 10; $i++) {
+        $res = $n * $i;
+        $bg = ($res % 2 == 0) ? ' style="background:#ffe9d2"' : '';
+        echo "<tr$bg><td>$n × $i</td><td>$res</td></tr>";
+    }
+    echo '</table>';
+} else {
+    echo "<p>Выберите число и нажмите «Показать».</p>";
 }
-
-echo "Итоговый пароль: $password<br>";
-echo "Длина итогового: " . mb_strlen($password) . "<br>";
-
-$masked = mb_substr($password, 0, 2) . str_repeat("*", mb_strlen($password) - 2);
-echo "Замаскировано: $masked<br>";
 ?>
+
+</body>
+</html>

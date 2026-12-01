@@ -1,39 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Анкета абитуриента</title>
+</head>
+<body>
+
+<h2>Анкета абитуриента</h2>
+
+<form method="post">
+  <p>ФИО: <input type="text" name="name" required></p>
+  <p>Возраст: <input type="number" name="age" min="14" required></p>
+  <p>Любимый язык программирования:
+    <select name="lang">
+      <option value="PHP">PHP</option>
+      <option value="Python">Python</option>
+      <option value="JavaScript">JavaScript</option>
+      <option value="C++">C++</option>
+    </select>
+  </p>
+  <p><label><input type="checkbox" name="agree"> Согласен на обработку данных</label></p>
+  <button type="submit">Отправить</button>
+</form>
+
 <?php
-$data = "молоко:80, хлеб:45, сыр:320, яблоки:150, кофе:540";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $errors = [];
 
-$items = explode(",", $data);
-$names = [];
-$prices = [];
+    $name = trim($_POST['name'] ?? '');
+    $age  = (int)($_POST['age'] ?? 0);
+    $lang = $_POST['lang'] ?? '';
+    $agree = isset($_POST['agree']);
 
-foreach ($items as $item) {
-    $pair = explode(":", $item);
-    $names[] = trim($pair[0]);
-    $prices[] = (int) trim($pair[1]);
+    if ($name === '') {
+        $errors[] = 'Поле ФИО не заполнено.';
+    }
+    if ($age < 14) {
+        $errors[] = 'Возраст должен быть не менее 14 лет.';
+    }
+    if (!$agree) {
+        $errors[] = 'Без согласия анкета не принимается.';
+    }
+
+    if (!empty($errors)) {
+        echo '<p style="color:red"><b>Ошибки:</b></p><ul style="color:red">';
+        foreach ($errors as $e) {
+            echo "<li>$e</li>";
+        }
+        echo '</ul>';
+    } else {
+        echo "<h3>Анкета принята!</h3>";
+        echo "<p><b>Имя:</b> " . htmlspecialchars($name) . "</p>";
+        echo "<p><b>Возраст:</b> " . htmlspecialchars((string)$age) . "</p>";
+        echo "<p><b>Любимый язык:</b> " . htmlspecialchars($lang) . "</p>";
+        if ($lang === 'PHP') {
+            echo "<p><i>Отличный выбор!</i></p>";
+        }
+    }
 }
-
-$total = array_sum($prices);
-$expensive = max($prices);
-$cheap = min($prices);
-$avg = round($total / count($prices));
-
-$expIndex = array_search($expensive, $prices);
-$cheapIndex = array_search($cheap, $prices);
-
-function formatPrice($p) {
-    return $p . " руб.";
-}
-
-echo "Общая сумма: " . formatPrice($total) . "<br>";
-echo "Самый дорогой: " . $names[$expIndex] . " — " . formatPrice($expensive) . "<br>";
-echo "Самый дешёвый: " . $names[$cheapIndex] . " — " . formatPrice($cheap) . "<br>";
-echo "Средняя цена: " . formatPrice($avg) . "<br><br>";
-
-foreach ($names as $i => $n) {
-    echo $n . " — " . formatPrice($prices[$i]) . "<br>";
-}
-
-echo "<br>";
-sort($names);
-echo "Список товаров: " . implode(", ", $names) . "<br>";
-echo "Дата отчёта: " . date("d.m.Y H:i") . "<br>";
 ?>
+
+</body>
+</html>
