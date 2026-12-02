@@ -4,8 +4,8 @@ $buzzCount = 0;
 $fizzBuzzCount = 0;
 
 for ($i = 1; $i <= 30; $i++) {
-    $parity = ($i % 2 == 0) ? "чётное" : "нечётное";
-
+    $parity = ($i % 2 == 0) ? "чётное" : "нечётное"; //проверка на четность
+                  //и
     if ($i % 3 == 0 && $i % 5 == 0) {
         echo "FizzBuzz ($parity, т.к. $i)<br>";
         $fizzBuzzCount++;
