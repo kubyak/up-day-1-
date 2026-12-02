@@ -4,13 +4,13 @@ $usdRate = 92.5;
 $eurRate = 99.8;
 $commission = 0.02;
 
-$usdRaw = $rub / $usdRate;
+$usdRaw = $rub / $usdRate; //без комиссии
 $eurRaw = $rub / $eurRate;
 
-$usd = $usdRaw - $usdRaw * $commission;
+$usd = $usdRaw - $usdRaw * $commission; //с комиссией
 $eur = $eurRaw - $eurRaw * $commission;
 
-echo "$rub руб. = " . round($usd, 2) . " долларов (с учётом комиссии 2%)<br>";
+echo "$rub руб. = " . round($usd, 2) . " долларов (с учётом комиссии 2%)<br>"; 
 echo "$rub руб. = " . round($eur, 2) . " евро (с учётом комиссии 2%)<br>";
 
 if ($usd < 100) {
@@ -18,7 +18,7 @@ if ($usd < 100) {
 } else {
     echo "Обмен долларов доступен.<br>";
 }
-
+//Тест
 $smallRub = 8000;
 $smallUsd = ($smallRub / $usdRate) * (1 - $commission);
 echo "Тест: $smallRub руб. = " . round($smallUsd, 2) . " долл. → ";
