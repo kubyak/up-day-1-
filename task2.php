@@ -24,10 +24,10 @@
 </form>
 
 <?php
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { //принимаем форму
     $errors = [];
 
-    $name = trim($_POST['name'] ?? '');
+    $name = trim($_POST['name'] ?? ''); //трим убирает пробелы по краям
     $age  = (int)($_POST['age'] ?? 0);
     $lang = $_POST['lang'] ?? '';
     $agree = isset($_POST['agree']);
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Без согласия анкета не принимается.';
     }
 
-    if (!empty($errors)) {
+    if (!empty($errors)) { //выводим ошибки
         echo '<p style="color:red"><b>Ошибки:</b></p><ul style="color:red">';
         foreach ($errors as $e) {
             echo "<li>$e</li>";
@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo '</ul>';
     } else {
         echo "<h3>Анкета принята!</h3>";
-        echo "<p><b>Имя:</b> " . htmlspecialchars($name) . "</p>";
+        echo "<p><b>Имя:</b> " . htmlspecialchars($name) . "</p>"; //htmlspecialchars делает опасные символы безопасными
         echo "<p><b>Возраст:</b> " . htmlspecialchars((string)$age) . "</p>";
         echo "<p><b>Любимый язык:</b> " . htmlspecialchars($lang) . "</p>";
         if ($lang === 'PHP') {
